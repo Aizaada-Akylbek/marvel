@@ -2,7 +2,7 @@ import { supabase } from "./supabase-client.js";
 
 // Auth guard — redirect to login if no active session
 const { data: { session } } = await supabase.auth.getSession();
-if (!session) location.replace("/login.html");
+if (!session) location.replace("login.html");
 
 const card = document.getElementById("card");
 const btn = document.getElementById("btn");
@@ -13,7 +13,7 @@ const logoutBtn = document.getElementById("logout-btn");
 
 logoutBtn.addEventListener("click", async () => {
   await supabase.auth.signOut();
-  location.replace("/login.html");
+  location.replace("login.html");
 });
 const MARVEL_TABLE = "characters";
 

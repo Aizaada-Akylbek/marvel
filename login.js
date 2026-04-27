@@ -1,7 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
 const { data: { session } } = await supabase.auth.getSession();
-if (session) location.replace("/index.html");
+if (session) location.replace("index.html");
 
 const form = document.getElementById("login-form");
 const errorEl = document.getElementById("error");
@@ -25,5 +25,5 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  location.replace("/index.html");
+  location.replace("index.html");
 });

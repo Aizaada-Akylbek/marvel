@@ -1,7 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
 const { data: { session } } = await supabase.auth.getSession();
-if (session) location.replace("/index.html");
+if (session) location.replace("index.html");
 
 const form = document.getElementById("register-form");
 const errorEl = document.getElementById("error");
@@ -27,7 +27,7 @@ form.addEventListener("submit", async (e) => {
 
   // When email confirmation is disabled, signUp returns a session immediately
   if (data.session) {
-    location.replace("/index.html");
+    location.replace("index.html");
   } else {
     // Fallback: email confirmation is still enabled in Supabase dashboard
     errorEl.style.color = "#2a7a2a";
